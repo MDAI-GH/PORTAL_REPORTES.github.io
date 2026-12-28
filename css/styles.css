@@ -131,6 +131,8 @@ a {
 }
 .scroll {
   overflow-x: auto;
+  /* contiene los textos ocultos (.sr), que si no desbordan la página en pantallas angostas */
+  position: relative;
 }
 
 /* ---------- layout ---------- */
@@ -2009,4 +2011,12 @@ button.vt-frow.gr-go:focus-visible {
   .gr-fun .vt-frow {
     grid-template-columns: 1fr auto auto;
   }
+}
+
+/* el gráfico de evolución de Cierre de Saldos se desplaza dentro de su tarjeta en pantallas angostas */
+.card:has(> .evo) {
+  min-width: 0;
+}
+.evo {
+  max-width: 100%;
 }
