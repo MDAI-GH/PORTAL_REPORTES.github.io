@@ -28,6 +28,7 @@ const SCRIPTS = [
   'js/modules/balance.js',
   'js/modules/ventas.js',
   'js/modules/garantias.js',
+  'js/modules/flujo.js',
 ]
 
 const ctx = { console, setTimeout, clearTimeout, TextDecoder, TextEncoder, Uint8Array, ArrayBuffer }

@@ -32,7 +32,7 @@
       items: [
         ['maestro-deuda', 'Maestro Deuda'],
         ['garantias', 'Garantías'],
-        ['flujo', 'Flujo Trimestral (UF - $)'],
+        ['flujo', 'Flujo de Caja'],
       ],
     },
     {
