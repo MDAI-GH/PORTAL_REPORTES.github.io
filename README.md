@@ -19,10 +19,26 @@ se carga desde CDN solo si está configurado. Tema claro/oscuro con variables CS
 | Tesorería › Facturación y Cobranza | `js/modules/facturacion.js` | `Contratos_Ltda_V*.xlsm` (hoja “Base”) | un archivo |
 | Tesorería › Cierre de Saldos | `js/modules/cierre-saldos.js` | `NN._Informe_de_Cierre_Saldos_<Mes>_<Año>.xlsx` (hojas “Saldo Mensual CtasCtes” y “Cartolas FFMM”) | varios archivos; histórico acumulativo; cuentas corrientes y fondos mutuos |
 | Finanzas › Garantías | `js/modules/garantias.js` | `NN.-_Informe_Garantías_AAAA.xlsx` (hoja “POLIZAS”: tablas VIGENTES y EN GESTION) | un archivo; reemplaza la base. La base es el historial completo (una línea por endoso, numeradas por garantía); el informe muestra lo vigente |
+| Finanzas › Flujo de Caja | `js/modules/flujo.js` | `Flujo_Final_dd.mm.aaaa.xlsx` (hojas “FLUJO SEMANAL 52S”, “BD MOVIMIENTOS” y “CATALOGO”) | un archivo; reemplaza al anterior. Sin base de datos: solo informe |
 | Control de Gestión › Balance Inmobiliario | `js/modules/balance.js` | `AAAA_MM_Balance_Inmobiliario_MDA_Bancos.xlsx` (hoja “Balance Inmobiliario”) | uno o varios cierres; histórico mensual (el mes sale del nombre) |
 | Control de Gestión › Informe de Ventas | `js/modules/ventas.js` | `AA.MM.DD_Informe_Ventas.xlsm` (hoja “Resumen”, valores calculados) | un archivo diario; reemplaza al anterior. Sin pestaña de base de datos (módulo sin `base`) |
 
 Los demás ítems del menú muestran “Pronto”.
+
+### Flujo de Caja (gestoras e inversoras)
+
+Flujo mensual que se actualiza cada semana y se proyecta a 3 meses (caja corriente). Solo gestoras e inversoras:
+los bloques de inmobiliarias del Excel son informativos y no se leen. No tiene base de datos.
+
+- **Lectura:** “FLUJO SEMANAL 52S” (conceptos por semana, saldo inicial / final, origen real o proyectado,
+  deuda con inversionistas y saldos reales por empresa); “BD MOVIMIENTOS” (movimientos en estado Proyectado);
+  “CATALOGO” (fecha de hoy). Cada semana cuenta en el mes de su lunes, igual que el Excel.
+- **Cajas resumen** con la última caja real: Gestoras, Inversoras (las sociedades “Inversiones”), FFMM y disponible total.
+- **KPI** del horizonte (3, 4 o 6 meses desde el mes inicial): saldo proyectado, punto más bajo de caja y semanas negativas,
+  ingresos y egresos (sin inversión ni rescates de FFMM), gasto fijo mensual y cobertura, deuda con inversionistas.
+- **Gráficos:** caja semanal real y proyectada, ingresos y egresos por mes, saldo al cierre de cada mes, egresos por grupo,
+  ingresos por fuente, saldos reales por grupo y deuda con inversionistas.
+- **Tablas:** flujo mensual (mes anterior + horizonte, en $ o UF) y próximos pagos y cobros (4 semanas, con atrasados).
 
 ### Cierre de Saldos (cuentas corrientes y fondos mutuos)
 
@@ -206,6 +222,7 @@ Excel se lee con `raw: true` (sin `cellDates`) y las fechas seriales se conviert
 | Balance Inmobiliario | 17 cierres jul-2025 a nov-2026; nov-2026: ventas UF 5.917.777, escrituradas 2.759 un., promesas 112 un., stock 308 un., deuda UF 88.025 (jul-2025: UF 527.377) ✔ |
 | Informe de Ventas | 26.12.16 (informe al 15/12/2026): stock inicial 1.040, vendidas 509, reservas 5, pre reservas 9, stock final 531; viviendas 654 / 346 / 308; 4 proyectos; 15 días en el gráfico ✔ |
 | Garantías | 66 líneas de historial, 31 garantías; 9 vigentes por UF 87.530 (crédito de enlace 74.100; fiel cumplimiento 13.430; Avla 44.340); en gestión UF 352.179,6 ✔ |
+| Flujo de Caja | nov-2026: saldo inicial $691.949.153, ingresos $581.264.593, egresos −$1.148.883.109, saldo final $124.330.637; feb-2027 −$3.282.537; caja real 30/11: Gestoras $86.327.722, Inversoras $39.164.584, FFMM $412.366.843, total $537.859.149 ✔ |
 | Pagos | ver nota |
 
 **Notas**
