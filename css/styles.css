@@ -2020,3 +2020,157 @@ button.vt-frow.gr-go:focus-visible {
 .evo {
   max-width: 100%;
 }
+
+/* ---------- Flujo de Caja ---------- */
+.fc-boxes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.fc-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--fc);
+  border-radius: 14px;
+  padding: 16px 18px;
+  min-width: 0;
+}
+.fc-box h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.fc-box > b {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 6px 0 4px;
+  letter-spacing: -0.3px;
+  font-variant-numeric: tabular-nums;
+}
+.fc-box > p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--mute);
+  line-height: 1.5;
+}
+.fc-box .fc-note {
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.fc-box ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fc-box li {
+  display: grid;
+  grid-template-columns: minmax(70px, 96px) 1fr auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+}
+.fc-box li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-box li i {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--soft);
+  overflow: hidden;
+}
+.fc-box li u {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--fc);
+}
+.fc-box li em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+  min-width: 58px;
+  text-align: right;
+}
+.fc-fun .vt-frow {
+  grid-template-columns: minmax(120px, 210px) 1fr auto 52px;
+}
+.fc-tb td,
+.fc-tb th {
+  white-space: nowrap;
+}
+.fc-tb th small {
+  display: block;
+  font-weight: 500;
+  color: var(--mute);
+  font-size: 11px;
+}
+.fc-tb tr.hd td {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: var(--acc);
+  padding-top: 16px;
+}
+.fc-tb tr.grp td {
+  background: var(--soft);
+}
+.fc-tb tr.fc-l td {
+  font-size: 13px;
+  font-weight: 400;
+}
+.fc-tb .fc-in {
+  padding-left: 16px;
+}
+.fc-tb .fc-in small {
+  color: var(--mute);
+}
+.fc-tb tr.tot td {
+  border-top: 2px solid var(--line);
+}
+.fc-tb tr.fin td {
+  background: color-mix(in srgb, var(--acc) 10%, transparent);
+  font-size: 14.5px;
+}
+.fc-prox .fc-det {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-pill {
+  background: color-mix(in srgb, var(--warn, #c2410c) 15%, transparent);
+  color: var(--warn, #c2410c);
+}
+@media (max-width: 1100px) {
+  .fc-boxes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .fc-boxes {
+    grid-template-columns: 1fr;
+  }
+  .fc-fun .vt-frow {
+    grid-template-columns: 1fr auto auto;
+  }
+}
+.fc-k3 > .kpis {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .fc-k3 > .kpis {
+    grid-template-columns: 1fr;
+  }
+}
